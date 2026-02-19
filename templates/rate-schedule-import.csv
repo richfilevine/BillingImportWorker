@@ -1,0 +1,5 @@
+externalId,orgId,name,isOrgDefault,timeIncrement
+@legacy-rs-001,1,Standard 2025 Rates,true,0.25
+@legacy-rs-002,1,Premium Client Rates,false,0.10
+@legacy-rs-003,1,Non-Profit Rates,false,0.25
+@legacy-rs-004,1,Government Contract Rates,false,0.10

@@ -1,0 +1,8 @@
+externalId,rateScheduleId,description,price,codeOneId,codeTwoId
+@legacy-rsf-001,@legacy-rs-001,Document Review - Standard,500.00,@flatfee-code-001,
+@legacy-rsf-002,@legacy-rs-001,Document Review - Complex,1500.00,@flatfee-code-001,
+@legacy-rsf-003,@legacy-rs-001,Contract Drafting - Standard,750.00,@flatfee-code-002,
+@legacy-rsf-004,@legacy-rs-001,Contract Drafting - Complex,2000.00,@flatfee-code-002,
+@legacy-rsf-005,@legacy-rs-001,Initial Consultation,250.00,@flatfee-code-003,
+@legacy-rsf-006,@legacy-rs-001,Court Appearance - Full Day,3500.00,@flatfee-code-004,
+@legacy-rsf-007,@legacy-rs-001,Court Appearance - Half Day,2000.00,@flatfee-code-004,

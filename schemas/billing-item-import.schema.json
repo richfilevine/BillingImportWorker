@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:filevine:bulkdata:billing-item:import:1.0",
+  "title": "Billing Item Import",
+  "description": "Import billing items (time entries, expenses, flat fees) into the BillingItem table",
+  "type": "object",
+  "properties": {
+    "externalId": {
+      "type": "string",
+      "description": "External identifier from legacy system (will map to Guid ID internally)",
+      "maxLength": 256,
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "orgId": {
+      "type": "integer",
+      "description": "Organization ID",
+      "minimum": 1
+    },
+    "projectId": {
+      "type": ["integer", "string"],
+      "description": "Project ID (int) or @external-id. The project this billing item belongs to."
+    },
+    "invoiceId": {
+      "type": ["integer", "string", "null"],
+      "description": "Invoice ID (int) or @external-id if already invoiced (optional)"
+    },
+    "userId": {
+      "type": ["integer", "string", "null"],
+      "description": "User ID (int) or @external-id. The timekeeper who performed the work. Required for Time entries only; should be null for Expense and FlatFee entries."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the work was performed or expense incurred (maps to Date field)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the work performed or expense"
+    },
+    "unit": {
+      "type": ["string", "null"],
+      "description": "Unit of measure (e.g., 'each', 'miles', 'per page'). Used for Expense entries only; should be null for Time and FlatFee entries."
+    },
+    "rate": {
+      "type": "number",
+      "minimum": 0,
+      "multipleOf": 0.001,
+      "description": "Rate: hourly rate for time, unit cost for expenses, total amount for flat fees. Uses banker's rounding: 2 decimal places for Time and FlatFee entries, 3 decimal places for Expense entries."
+    },
+    "quantity": {
+      "type": "number",
+      "minimum": 0,
+      "multipleOf": 0.01,
+      "description": "Quantity: hours for time entries, units for expenses, 1 for flat fees. Uses banker's rounding to 2 decimal places for all billing types."
+    },
+    "billingCategory": {
+      "type": ["integer", "string"],
+      "description": "Billing category: 0=Time, 1=Expense, 2=FlatFee (can use integer or string name)",
+      "oneOf": [
+        { "type": "integer", "enum": [0, 1, 2] },
+        { "type": "string", "enum": ["Time", "Expense", "FlatFee"] }
+      ]
+    },
+    "isBillable": {
+      "type": "boolean",
+      "description": "Whether this item can be billed to the client. An item must be billable to be chargeable.",
+      "default": true
+    },
+    "isChargeable": {
+      "type": "boolean",
+      "description": "Whether this item should be charged to the client. Must be false if isBillable is false.",
+      "default": true
+    },
+    "billingCodeOneId": {
+      "type": ["string", "null"],
+      "description": "First billing code @external-id (maps to Guid BillingCodeOneID)",
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "billingCodeTwoId": {
+      "type": ["string", "null"],
+      "description": "Second billing code @external-id (maps to Guid BillingCodeTwoID)",
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    }
+  },
+  "required": ["orgId", "projectId", "date", "billingCategory"],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "billingCategory": {
+            "anyOf": [
+              { "const": 0 },
+              { "const": "Time" }
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": ["userId"],
+        "properties": {
+          "userId": {
+            "type": ["integer", "string"],
+            "description": "User ID is required for time entries"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "isBillable": { "const": false }
+        }
+      },
+      "then": {
+        "properties": {
+          "isChargeable": { "const": false }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$comment": "NOTE: Do NOT include computed columns in import: OriginalTotal, FinalTotal, ProjectFinanceTotal, BillableTotal. These are calculated by the database. ID field is Guid and will be auto-generated or mapped from externalId."
+}

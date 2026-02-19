@@ -1,0 +1,6 @@
+externalId,billingCodeSetId,key,description,isDeleted
+@legacy-bc-001,@legacy-codeset-time-001,RESEARCH,Research and analysis of legal matters,false
+@legacy-bc-002,@legacy-codeset-time-001,COURT,Appearances in court,false
+@legacy-bc-003,@legacy-codeset-time-001,CLIENT-MTG,Meetings with clients,false
+@legacy-bc-004,@legacy-codeset-expense-001,FILING,Court filing fees,false
+@legacy-bc-005,@legacy-codeset-expense-001,TRAVEL,Travel-related expenses,false

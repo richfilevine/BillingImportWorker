@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:filevine:bulkdata:rate-schedule:import:1.0",
+  "title": "Rate Schedule Import",
+  "description": "Import rate schedule records (without nested child records) into the RateSchedule table. Use this for CSV import, then import children separately.",
+  "type": "object",
+  "properties": {
+    "externalId": {
+      "type": "string",
+      "description": "External identifier from legacy system (will map to int ID internally)",
+      "maxLength": 256,
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "orgId": {
+      "type": "integer",
+      "description": "Organization ID",
+      "minimum": 1
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the rate schedule",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "isOrgDefault": {
+      "type": "boolean",
+      "description": "Whether this is the default rate schedule for the organization",
+      "default": false
+    },
+    "timeIncrement": {
+      "type": "number",
+      "description": "Time increment for billing: 0.00 (no rounding), 0.10 (6-minute increments), or 0.25 (15-minute increments)",
+      "enum": [0.00, 0.10, 0.25]
+    }
+  },
+  "required": ["orgId", "name"],
+  "additionalProperties": false,
+  "$comment": "NOTE: Entity has int ID field. After importing parent, import child records using rate-schedule-timekeeper-import, rate-schedule-expense-import, and rate-schedule-flatfee-import schemas."
+}

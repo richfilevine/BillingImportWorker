@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:filevine:bulkdata:rate-schedule-flatfee:import:1.0",
+  "title": "Rate Schedule Flat Fee Import",
+  "description": "Import flat fee rate templates for a rate schedule into the RateScheduleFlatFee table",
+  "type": "object",
+  "properties": {
+    "externalId": {
+      "type": "string",
+      "description": "External identifier from legacy system (will map to int ID internally)",
+      "maxLength": 256,
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "rateScheduleId": {
+      "type": ["integer", "string"],
+      "description": "Rate schedule ID (int) or @external-id"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the flat fee service (e.g., 'Document Review', 'Initial Consultation')"
+    },
+    "price": {
+      "type": "number",
+      "minimum": 0,
+      "multipleOf": 0.01,
+      "description": "Fixed price for this service. Uses banker's rounding to 2 decimal places."
+    },
+    "codeOneId": {
+      "type": ["string", "null"],
+      "description": "First billing code @external-id (maps to Guid CodeOneID)",
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "codeTwoId": {
+      "type": ["string", "null"],
+      "description": "Second billing code @external-id (maps to Guid CodeTwoID)",
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    }
+  },
+  "required": ["rateScheduleId", "description", "price"],
+  "additionalProperties": false,
+  "$comment": "NOTE: Entity has int ID field (no Guid). Import RateSchedule parent first, then import flat fee rates."
+}

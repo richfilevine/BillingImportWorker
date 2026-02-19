@@ -1,0 +1,8 @@
+externalId,rateScheduleId,description,price,units,codeOneId,codeTwoId
+@legacy-rse-001,@legacy-rs-001,Photocopies - Black & White,0.250,per page,@expense-code-001,
+@legacy-rse-002,@legacy-rs-001,Photocopies - Color,0.500,per page,@expense-code-001,
+@legacy-rse-003,@legacy-rs-001,Mileage Reimbursement,0.670,per mile,@expense-code-002,
+@legacy-rse-004,@legacy-rs-001,Long Distance Calls,0.150,per minute,@expense-code-003,
+@legacy-rse-005,@legacy-rs-001,Overnight Courier,25.000,per package,@expense-code-004,
+@legacy-rse-006,@legacy-rs-002,Photocopies - Black & White,0.200,per page,@expense-code-001,
+@legacy-rse-007,@legacy-rs-002,Mileage Reimbursement,0.700,per mile,@expense-code-002,

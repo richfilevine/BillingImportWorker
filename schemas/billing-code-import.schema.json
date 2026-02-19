@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:filevine:bulkdata:billing-code:import:1.0",
+  "title": "Billing Code Import",
+  "description": "Import billing codes into code sets. Database table is BillingItemSelectListItem, entity class is BillingCode.",
+  "type": "object",
+  "properties": {
+    "externalId": {
+      "type": "string",
+      "description": "External identifier from legacy system (will map to Guid ID internally)",
+      "maxLength": 256,
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "billingCodeSetId": {
+      "type": "string",
+      "description": "Billing code set @external-id (maps to Guid BillingItemSelectListID). Must reference an existing code set.",
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "key": {
+      "type": "string",
+      "description": "The billing code key (e.g., 'RESEARCH', 'FILING-FEE')",
+      "minLength": 1,
+      "maxLength": 10
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of what this code represents",
+      "maxLength": 255
+    },
+    "isDeleted": {
+      "type": "boolean",
+      "description": "Whether this code is deleted/inactive. Deleted codes will be imported but should be cleaned up in a later step if not tied to billing items.",
+      "default": false
+    }
+  },
+  "required": ["billingCodeSetId", "key", "description"],
+  "additionalProperties": false,
+  "$comment": "NOTE: Database table is BillingItemSelectListItem. ID field is Guid. BillingCodeSetId maps to BillingItemSelectListID (Guid). Each org has 6 code sets: 2 Time, 2 Expense, 2 Flat Fee (determined by BillingCategory and BillingCodePosition in BillingCodeSet)."
+}

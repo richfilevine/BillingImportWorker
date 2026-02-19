@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:filevine:bulkdata:transaction:import:1.0",
+  "title": "Transaction Import",
+  "description": "Import transactions (payments, credits, write-offs, refunds) into the Payment table. The entity is called Transaction but the database table is Payment.",
+  "type": "object",
+  "properties": {
+    "externalId": {
+      "type": "string",
+      "description": "External identifier from legacy system (will map to int ID internally)",
+      "maxLength": 256,
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "projectId": {
+      "type": ["integer", "string"],
+      "description": "Project ID (int) or @external-id"
+    },
+    "transactionType": {
+      "type": ["integer", "string"],
+      "description": "Transaction type: 0=Unknown, 1=Payment, 2=WriteOff, 3=Refund, 4=Credit",
+      "oneOf": [
+        { "type": "integer", "enum": [0, 1, 2, 3, 4] },
+        { "type": "string", "enum": ["Unknown", "Payment", "WriteOff", "Refund", "Credit"] }
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the transaction"
+    },
+    "total": {
+      "type": "number",
+      "multipleOf": 0.01,
+      "description": "Transaction amount (can be positive or negative depending on type)"
+    },
+    "method": {
+      "type": "string",
+      "description": "Payment method (e.g., Check, Wire, Credit Card) - maps to Source field"
+    },
+    "description": {
+      "type": "string",
+      "description": "Check number, transaction ID, or other reference - maps to ReferenceNumber field"
+    },
+    "accountingBatchId": {
+      "type": "string",
+      "description": "Accounting batch identifier"
+    },
+    "isVoid": {
+      "type": "boolean",
+      "description": "Whether this transaction has been voided",
+      "default": false
+    },
+    "isWriteOff": {
+      "type": "boolean",
+      "description": "Whether this is a write-off transaction",
+      "default": false
+    }
+  },
+  "required": ["projectId", "transactionType", "date", "total"],
+  "additionalProperties": false,
+  "$comment": "NOTE: Entity class is Transaction but database table is Payment. Do NOT include auto-generated fields: CreatedDate, CreatedByUserID, ModifiedDate, ModifiedByUserID. Use TransactionApplication to apply transactions to invoices."
+}

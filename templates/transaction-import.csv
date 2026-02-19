@@ -1,0 +1,6 @@
+externalId,projectId,transactionType,date,total,method,description,accountingBatchId,isVoid,isWriteOff
+@legacy-txn-001,@legacy-proj-123,Payment,2025-02-05,1500.00,Check,CHK-12345,,false,false
+@legacy-txn-002,@legacy-proj-123,Payment,2025-02-10,262.50,CreditCard,CC-98765,,false,false
+@legacy-txn-003,@legacy-proj-124,Payment,2025-02-15,875.00,Wire,WIRE-55555,,false,false
+@legacy-txn-004,@legacy-proj-125,Credit,2025-02-20,100.00,Other,CREDIT-001,,false,false
+@legacy-txn-005,@legacy-proj-123,Refund,2025-02-25,-50.00,Check,CHK-99999,,false,false

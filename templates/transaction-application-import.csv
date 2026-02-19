@@ -1,0 +1,6 @@
+externalId,transactionId,invoiceId,appliedToTransactionId,amount,dateApplied
+@legacy-app-001,@legacy-txn-001,@legacy-inv-001,,1500.00,2025-02-05T10:30:00
+@legacy-app-002,@legacy-txn-002,@legacy-inv-001,,262.50,2025-02-10T14:15:00
+@legacy-app-003,@legacy-txn-003,@legacy-inv-002,,875.00,2025-02-15T09:00:00
+@legacy-app-004,@legacy-txn-004,@legacy-inv-003,,100.00,2025-02-20T16:45:00
+@legacy-app-005,@legacy-txn-005,,@legacy-txn-001,50.00,2025-02-25T11:20:00

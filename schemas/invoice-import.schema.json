@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:filevine:bulkdata:invoice:import:1.0",
+  "title": "Invoice Import",
+  "description": "Import invoices into the Invoice table. BillingItems link to invoices via their InvoiceID field.",
+  "type": "object",
+  "properties": {
+    "externalId": {
+      "type": "string",
+      "description": "External identifier from legacy system (will map to int ID internally)",
+      "maxLength": 256,
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "invoiceNumber": {
+      "type": "integer",
+      "description": "Invoice number (must be unique per project)",
+      "minimum": 1
+    },
+    "orgId": {
+      "type": "integer",
+      "description": "Organization ID",
+      "minimum": 1
+    },
+    "projectId": {
+      "type": ["integer", "string"],
+      "description": "Project ID (int) or @external-id"
+    },
+    "description": {
+      "type": "string",
+      "description": "Invoice description or notes",
+      "maxLength": 4000
+    },
+    "mode": {
+      "type": ["integer", "string"],
+      "description": "Invoice mode: 1=Editing, 2=Final, 3=Void, 4=PendingApproval, 5=Paid(computed), 6=PartiallyPaid(computed), 7=Approved",
+      "oneOf": [
+        { "type": "integer", "enum": [1, 2, 3, 4, 7] },
+        { "type": "string", "enum": ["Editing", "Final", "Void", "PendingApproval", "Approved"] }
+      ],
+      "default": 1
+    },
+    "termsId": {
+      "type": "integer",
+      "description": "Invoice terms ID (references InvoiceTerms table)",
+      "minimum": 1
+    },
+    "accountingBatchId": {
+      "type": "string",
+      "description": "Accounting batch identifier"
+    },
+    "invoiceDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the invoice was created"
+    },
+    "dueDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the invoice is due"
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Start date of billing period"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date",
+      "description": "End date of billing period"
+    },
+    "outstandingBalance": {
+      "type": "number",
+      "multipleOf": 0.01,
+      "description": "Current outstanding balance (optional). Post-processing will calculate this value from payment applications; mismatches will be reported in execution report."
+    },
+    "total": {
+      "type": "number",
+      "minimum": 0,
+      "multipleOf": 0.01,
+      "description": "Invoice total before discount (optional). Post-processing will calculate this value from billing items; mismatches will be reported in execution report."
+    },
+    "discountAmount": {
+      "type": "number",
+      "minimum": 0,
+      "multipleOf": 0.01,
+      "description": "Discount amount (if DiscountType=Percent, must be [0,1]; if Absolute, must be >= 0)",
+      "default": 0
+    },
+    "discountType": {
+      "type": ["integer", "string"],
+      "description": "Discount type: 0=Unknown, 1=Percent, 2=Absolute",
+      "oneOf": [
+        { "type": "integer", "enum": [0, 1, 2] },
+        { "type": "string", "enum": ["Unknown", "Percent", "Absolute"] }
+      ],
+      "default": 1
+    }
+  },
+  "required": ["orgId", "projectId", "invoiceNumber", "invoiceDate"],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "discountType": {
+            "anyOf": [
+              { "const": 1 },
+              { "const": "Percent" }
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "discountAmount": {
+            "minimum": 0,
+            "maximum": 1,
+            "description": "For percentage discounts, amount must be between 0 and 1 (e.g., 0.1 = 10%)"
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$comment": "NOTE: total and outstandingBalance can be optionally imported but will be recalculated during post-processing. Mismatches will be included in the execution report. Do NOT include computed/auto-generated fields: BillableTotal (computed), CreatedDate, LastUpdatedDate, CreatedByUserID, LastUpdatedByUserID, IsDeleted, SentDate, FinalizedDate, VoidedDate, WrittenOffDate, FinalizedByUserID, LastGeneratedDocID, LastGeneratedLedesDocID. BillingItems are linked via their InvoiceID field, not through this import."
+}

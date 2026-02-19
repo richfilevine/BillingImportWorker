@@ -1,0 +1,5 @@
+externalId,userId,rateScheduleId,rate,timeKeeper
+@legacy-rsu-001,@legacy-user-101,@legacy-rs-001,250.00,JS
+@legacy-rsu-002,@legacy-user-102,@legacy-rs-001,350.00,JD
+@legacy-rsu-003,@legacy-user-103,@legacy-rs-001,175.00,BJ
+@legacy-rsu-004,@legacy-user-101,@legacy-rs-002,275.00,JS

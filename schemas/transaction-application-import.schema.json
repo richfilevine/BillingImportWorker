@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:filevine:bulkdata:transaction-application:import:1.0",
+  "title": "Transaction Application Import",
+  "description": "Import transaction applications (apply payments/credits to invoices or refunds to other transactions) into the PaymentApplication table",
+  "type": "object",
+  "properties": {
+    "externalId": {
+      "type": "string",
+      "description": "External identifier from legacy system (will map to int ID internally)",
+      "maxLength": 256,
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "transactionId": {
+      "type": ["integer", "string"],
+      "description": "Transaction ID (int) or @external-id being applied (maps to PaymentID column)"
+    },
+    "invoiceId": {
+      "type": ["integer", "string", "null"],
+      "description": "Invoice ID (int) or @external-id to apply payment/credit to (use this OR appliedToTransactionId, not both)"
+    },
+    "appliedToTransactionId": {
+      "type": ["integer", "string", "null"],
+      "description": "Transaction ID (int) or @external-id for refunds (maps to RefundedTransactionID, use this OR invoiceId, not both)"
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0.01,
+      "multipleOf": 0.01,
+      "description": "Amount being applied from the transaction"
+    },
+    "dateApplied": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date/time this application was made (optional, defaults to current date/time)"
+    },
+    "appliedByUserId": {
+      "type": "integer",
+      "description": "User ID who applied this transaction (optional, can be set by system)",
+      "minimum": 1
+    }
+  },
+  "required": ["transactionId", "amount"],
+  "oneOf": [
+    {
+      "required": ["invoiceId"],
+      "properties": {
+        "appliedToTransactionId": { "type": "null" }
+      },
+      "description": "Application to invoice (payment or credit)"
+    },
+    {
+      "required": ["appliedToTransactionId"],
+      "properties": {
+        "invoiceId": { "type": "null" }
+      },
+      "description": "Application to another transaction (refund)"
+    }
+  ],
+  "additionalProperties": false,
+  "$comment": "NOTE: Database table is PaymentApplication. The transactionId field maps to the PaymentID column. Must provide EITHER invoiceId OR appliedToTransactionId, not both and not neither."
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:filevine:bulkdata:rate-schedule-timekeeper:import:1.0",
+  "title": "Rate Schedule Timekeeper Import",
+  "description": "Import timekeeper hourly rates for a rate schedule into the RateScheduleUser table",
+  "type": "object",
+  "properties": {
+    "externalId": {
+      "type": "string",
+      "description": "External identifier from legacy system (will map to int ID internally, entity also has Guid field)",
+      "maxLength": 256,
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "userId": {
+      "type": ["integer", "string"],
+      "description": "User/timekeeper ID (int) or @external-id"
+    },
+    "rateScheduleId": {
+      "type": ["integer", "string"],
+      "description": "Rate schedule ID (int) or @external-id"
+    },
+    "rate": {
+      "type": "number",
+      "minimum": 0,
+      "multipleOf": 0.01,
+      "description": "Billing rate for this timekeeper. Uses banker's rounding to 2 decimal places."
+    },
+    "ledesTimekeeperCodeId": {
+      "type": "integer",
+      "description": "LEDES timekeeper code ID (optional)",
+      "minimum": 1
+    },
+    "timeKeeper": {
+      "type": "string",
+      "description": "Timekeeper initials or code (typically user's initials, optional)",
+      "maxLength": 10
+    }
+  },
+  "required": ["userId", "rateScheduleId", "rate"],
+  "additionalProperties": false,
+  "$comment": "NOTE: Entity has both Guid and int ID fields. RateUnit is fixed and will always be set to 'Hour' (1) by default."
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:filevine:bulkdata:rate-schedule-expense:import:1.0",
+  "title": "Rate Schedule Expense Import",
+  "description": "Import expense rate templates for a rate schedule into the RateScheduleExpense table",
+  "type": "object",
+  "properties": {
+    "externalId": {
+      "type": "string",
+      "description": "External identifier from legacy system (will map to int ID internally, entity also has Guid field)",
+      "maxLength": 256,
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "rateScheduleId": {
+      "type": ["integer", "string"],
+      "description": "Rate schedule ID (int) or @external-id"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the expense (e.g., 'Photocopies', 'Mileage')"
+    },
+    "price": {
+      "type": "number",
+      "minimum": 0,
+      "multipleOf": 0.001,
+      "description": "Unit price for this expense. Uses banker's rounding to 3 decimal places."
+    },
+    "units": {
+      "type": "string",
+      "description": "Unit of measure (e.g., 'per page', 'per mile', 'per hour')"
+    },
+    "codeOneId": {
+      "type": ["string", "null"],
+      "description": "First billing code @external-id (maps to Guid CodeOneID)",
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "codeTwoId": {
+      "type": ["string", "null"],
+      "description": "Second billing code @external-id (maps to Guid CodeTwoID)",
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    }
+  },
+  "required": ["rateScheduleId", "description", "price"],
+  "additionalProperties": false,
+  "$comment": "NOTE: Entity has both Guid and int ID fields. Import RateSchedule parent first, then import expense rates."
+}

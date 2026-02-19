@@ -1,0 +1,91 @@
+{
+  "externalId": "@legacy-rs-001",
+  "orgId": 1,
+  "name": "Standard 2025 Rates",
+  "isOrgDefault": false,
+  "timeIncrement": 0.25,
+  "userRates": [
+    {
+      "externalId": "@legacy-rsu-001",
+      "userId": 101,
+      "rate": 250.00,
+      "timeKeeper": "JS"
+    },
+    {
+      "externalId": "@legacy-rsu-002",
+      "userId": 102,
+      "rate": 350.00,
+      "timeKeeper": "JD"
+    },
+    {
+      "externalId": "@legacy-rsu-003",
+      "userId": 103,
+      "rate": 175.00,
+      "timeKeeper": "BJ"
+    }
+  ],
+  "expenseRates": [
+    {
+      "externalId": "@legacy-rse-001",
+      "description": "Photocopies - Black & White",
+      "price": 0.250,
+      "units": "per page",
+      "codeOneId": "@expense-code-001",
+      "codeTwoId": null
+    },
+    {
+      "externalId": "@legacy-rse-002",
+      "description": "Photocopies - Color",
+      "price": 0.500,
+      "units": "per page",
+      "codeOneId": "@expense-code-001",
+      "codeTwoId": null
+    },
+    {
+      "externalId": "@legacy-rse-003",
+      "description": "Mileage Reimbursement",
+      "price": 0.670,
+      "units": "per mile",
+      "codeOneId": "@expense-code-002",
+      "codeTwoId": null
+    },
+    {
+      "externalId": "@legacy-rse-004",
+      "description": "Long Distance Calls",
+      "price": 0.150,
+      "units": "per minute",
+      "codeOneId": "@expense-code-003",
+      "codeTwoId": null
+    }
+  ],
+  "flatFeeRates": [
+    {
+      "externalId": "@legacy-rsf-001",
+      "description": "Document Review (Standard)",
+      "price": 500.00,
+      "codeOneId": "@flatfee-code-001",
+      "codeTwoId": null
+    },
+    {
+      "externalId": "@legacy-rsf-002",
+      "description": "Document Review (Complex)",
+      "price": 1500.00,
+      "codeOneId": "@flatfee-code-001",
+      "codeTwoId": null
+    },
+    {
+      "externalId": "@legacy-rsf-003",
+      "description": "Contract Drafting - Standard",
+      "price": 750.00,
+      "codeOneId": "@flatfee-code-002",
+      "codeTwoId": null
+    },
+    {
+      "externalId": "@legacy-rsf-004",
+      "description": "Initial Consultation",
+      "price": 250.00,
+      "codeOneId": "@flatfee-code-003",
+      "codeTwoId": null
+    }
+  ]
+}

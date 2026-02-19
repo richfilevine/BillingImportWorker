@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:filevine:bulkdata:project-fund:import:1.0",
+  "title": "Project Fund Import",
+  "description": "Import project fund transactions into the ProjectFund table. Use fundType to specify transaction type and amount for the transaction value.",
+  "type": "object",
+  "properties": {
+    "externalId": {
+      "type": "string",
+      "description": "External identifier from legacy system (will map to Guid ID internally)",
+      "maxLength": 256,
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9._:\\-+#()]{0,254}$"
+    },
+    "orgId": {
+      "type": "integer",
+      "description": "Organization ID",
+      "minimum": 1
+    },
+    "projectId": {
+      "type": ["integer", "string"],
+      "description": "Project ID (int) or @external-id"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the fund transaction"
+    },
+    "amount": {
+      "type": "number",
+      "multipleOf": 0.01,
+      "description": "Transaction amount"
+    },
+    "fundType": {
+      "type": ["integer", "string"],
+      "description": "Fund transaction type: 0=Deposit, 1=Retainer, 2=Debit, 3=Refund",
+      "oneOf": [
+        { "type": "integer", "enum": [0, 1, 2, 3] },
+        { "type": "string", "enum": ["Deposit", "Retainer", "Debit", "Refund"] }
+      ]
+    },
+    "isVoided": {
+      "type": "boolean",
+      "description": "Whether this fund transaction has been voided",
+      "default": false
+    },
+    "description": {
+      "type": "string",
+      "description": "Check number, transaction ID, or other reference - maps to ReferenceNumber field"
+    },
+    "method": {
+      "type": "string",
+      "description": "Payment method (e.g., Check, Wire, Cash) - maps to Source field"
+    },
+    "transactionId": {
+      "type": ["integer", "string", "null"],
+      "description": "Transaction ID (int) or @external-id if this fund transaction is linked to a Transaction (maps to PaymentID column)"
+    }
+  },
+  "required": ["orgId", "projectId", "date", "amount", "fundType"],
+  "additionalProperties": false,
+  "$comment": "NOTE: ID field is Guid (not int). Do NOT include auto-generated fields: DateCreated, CreatedByUserID, DateModified, ModifiedByUserID. Do NOT include ResultingBalance - it should be calculated after all imports are complete. The transactionId field maps to the PaymentID column in the database.",
+  "examples": [
+    {
+      "externalId": "@fund-001",
+      "orgId": 1,
+      "projectId": "@proj-123",
+      "date": "2025-01-15",
+      "amount": 5000.00,
+      "fundType": "Deposit",
+      "method": "Check",
+      "description": "CHK-10001"
+    },
+    {
+      "externalId": "@fund-002",
+      "orgId": 1,
+      "projectId": "@proj-123",
+      "date": "2025-02-01",
+      "amount": 450.00,
+      "fundType": "Debit",
+      "method": "Check"
+    }
+  ]
+}

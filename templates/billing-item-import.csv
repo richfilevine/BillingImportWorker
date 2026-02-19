@@ -1,0 +1,5 @@
+externalId,orgId,projectId,invoiceId,userId,date,description,unit,rate,quantity,billingCategory,isBillable,isChargeable,billingCodeOneId,billingCodeTwoId
+@legacy-item-001,1,@legacy-proj-123,,@legacy-user-101,2025-01-15,Legal research on contract law,hours,250.00,3.50,Time,true,true,@legacy-bc-001,@legacy-bc-002
+@legacy-item-002,1,@legacy-proj-123,,@legacy-user-102,2025-01-16,Client meeting to discuss settlement,hours,350.00,1.25,Time,true,true,@legacy-bc-003,
+@legacy-item-003,1,@legacy-proj-123,,,2025-01-17,Court filing fees,each,450.00,1.00,Expense,true,true,@legacy-bc-004,
+@legacy-item-004,1,@legacy-proj-124,,@legacy-user-103,2025-01-18,Document review and analysis,hours,175.00,5.00,Time,true,true,@legacy-bc-001,

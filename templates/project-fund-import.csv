@@ -1,0 +1,6 @@
+externalId,orgId,projectId,fundType,date,amount,method,description
+@legacy-fund-001,1,@legacy-proj-123,Deposit,2025-01-05,5000.00,Check,CHK-10001
+@legacy-fund-002,1,@legacy-proj-123,Debit,2025-01-20,450.00,Cash,
+@legacy-fund-003,1,@legacy-proj-123,Debit,2025-02-01,1200.00,Check,CHK-10002
+@legacy-fund-004,1,@legacy-proj-124,Retainer,2025-01-10,10000.00,Wire,WIRE-20001
+@legacy-fund-005,1,@legacy-proj-124,Debit,2025-01-31,2500.00,Other,
